@@ -5,17 +5,16 @@ export type Jogo = {
   categoria: "destaque" | "slots" | "crash" | "mesa";
   rtp?: number;
   embed?: string;
-  busca?: string;
   img: string;
 };
 
 const BASE = "https://m.icgxzz3el.com";
-const pagina = (id: string) => `${BASE}/${id}/index.html`;
+const pagina = (id: string) => BASE + "/" + id + "/index.html";
 const CDN = "/capas";
 
-const bruto = [
+const jogosBase: Omit<Jogo, "img">[] = [
   { slug: "fortune-ox", nome: "Fortune Ox", provider: "PG Soft", categoria: "destaque", rtp: 96.75, embed: pagina("98") },
-  { slug: "fortune-tiger", nome: "Fortune Tiger", provider: "PG Soft", categoria: "destaque", rtp: 96.81, embed: pagina("110") },
+  { slug: "fortune-tiger", nome: "Fortune Tiger", provider: "PG Soft", categoria: "destaque", rtp: 96.81, embed: BASE },
   { slug: "fortune-mouse", nome: "Fortune Mouse", provider: "PG Soft", categoria: "destaque", rtp: 96.72, embed: BASE },
   { slug: "fortune-rabbit", nome: "Fortune Rabbit", provider: "PG Soft", categoria: "slots", rtp: 96.6, embed: BASE },
   { slug: "fortune-dragon", nome: "Fortune Dragon", provider: "PG Soft", categoria: "slots", rtp: 96.53, embed: BASE },
@@ -28,4 +27,18 @@ const bruto = [
   { slug: "gates-of-olympus", nome: "Gates of Olympus", provider: "Pragmatic", categoria: "slots", rtp: 96.5, embed: BASE },
   { slug: "sweet-bonanza", nome: "Sweet Bonanza", provider: "Pragmatic", categoria: "slots", rtp: 96.48, embed: BASE },
   { slug: "aviator", nome: "Aviator", provider: "Spribe", categoria: "crash", rtp: 97, embed: BASE },
-  { slug: "crazy-time", nome: "Crazy Time", provider: "Evolution
+  { slug: "crazy-time", nome: "Crazy Time", provider: "Evolution", categoria: "mesa", embed: BASE },
+  { slug: "lightning-roulette", nome: "Lightning Roulette", provider: "Evolution", categoria: "mesa", embed: BASE },
+  { slug: "blackjack-live", nome: "Blackjack Live", provider: "Evolution", categoria: "mesa", embed: BASE },
+];
+
+export const jogos: Jogo[] = jogosBase.map((j) => ({ ...j, img: CDN + "/" + j.slug + ".png" }));
+
+export const porSlug = (slug: string): Jogo | undefined =>
+  jogos.find((j) => j.slug === slug);
+
+export const destaques = jogos.filter((j) => j.categoria === "destaque");
+export const slots = jogos.filter((j) => j.categoria === "slots");
+export const rapidos = jogos.filter(
+  (j) => j.categoria === "crash" || j.categoria === "mesa"
+);
