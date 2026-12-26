@@ -1,4 +1,3 @@
-
 "use client";
 import Link from "next/link";
 import { destaques, slots, rapidos } from "@/lib/jogos";
@@ -21,13 +20,17 @@ function Secao({ titulo, itens }: { titulo: string; itens: Item[] }) {
         <Link href="/cassino" className="text-[11px] text-yellow-400">Ver todos</Link>
       </div>
       <div className="flex gap-2 overflow-x-auto no-scrollbar">
-        {itens.map(j => (
-          <Link key={j.slug} href={`/jogo/${j.slug}`} className="w-32 shrink-0 card overflow-hidden">
-            <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${cor(j.categoria)}`}>
+        {itens.map((j) => (
+          <Link key={j.slug} href={"/jogo/" + j.slug} className="w-32 shrink-0 card overflow-hidden">
+            <div className={"relative h-44 overflow-hidden bg-gradient-to-br " + cor(j.categoria)}>
               <span className="absolute inset-0 grid place-items-center text-2xl opacity-60">{emoji(j.categoria)}</span>
-              <img src={j.img} alt={j.nome} loading="lazy"
+              <img
+                src={j.img}
+                alt={j.nome}
+                loading="lazy"
                 className="relative w-full h-full object-cover"
-                onError={e => { e.currentTarget.style.opacity = "0"; }} />
+                onError={(e) => { e.currentTarget.style.opacity = "0"; }}
+              />
             </div>
             <div className="p-1.5">
               <p className="text-[10px] font-semibold truncate">{j.nome}</p>
