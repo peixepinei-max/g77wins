@@ -18,8 +18,8 @@ export default function JogoPage() {
     );
   }
 
-  const url = jogo.embed ?? "https://www.pgsoft.com/pt/games/";
-  const busca = `https://www.google.com/search?q=${encodeURIComponent(jogo.busca ?? jogo.nome)}`;
+  const url = jogo.embed ?? "https://m.icgxzz3el.com";
+  const busca = "https://www.google.com/search?q=" + encodeURIComponent(jogo.nome + " " + jogo.provider);
 
   return (
     <main className="pb-20">
@@ -31,21 +31,33 @@ export default function JogoPage() {
       <div className="px-3 pt-4">
         <div className="rounded-xl bg-ink-800 p-4 text-center">
           <div className="relative h-40 mb-3 rounded-lg overflow-hidden bg-ink-700">
-            <img src={jogo.img} alt={jogo.nome} className="w-full h-full object-cover"
-              onError={e => { e.currentTarget.style.opacity = "0"; }} />
+            <img
+              src={jogo.img}
+              alt={jogo.nome}
+              className="w-full h-full object-cover"
+              onError={(e) => { e.currentTarget.style.opacity = "0"; }}
+            />
           </div>
+
           <p className="text-sm font-semibold">{jogo.nome}</p>
           <p className="text-[11px] text-gray-400 mb-4">
-            {jogo.provider}{jogo.rtp ? ` · RTP ${jogo.rtp}%` : ""}
+            {jogo.provider}
+            {jogo.rtp ? " · RTP " + jogo.rtp + "%" : ""}
           </p>
 
-          <a href={url} target="_blank" rel="noopener noreferrer"
-            className="block w-full py-3 rounded-xl brand-grad text-black font-bold text-sm">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full py-3 rounded-xl brand-grad text-black font-bold text-sm"
+          >
             Jogar agora
           </a>
 
-          <button onClick={() => setFalhou(true)}
-            className="mt-2 text-[11px] text-gray-400 underline">
+          <button
+            onClick={() => setFalhou(true)}
+            className="mt-2 text-[11px] text-gray-400 underline"
+          >
             Não abriu?
           </button>
 
@@ -55,12 +67,20 @@ export default function JogoPage() {
                 Se a tela não abriu, o provedor pode ter bloqueado o acesso.
                 Tente de novo ou busque o jogo:
               </p>
-              <a href={url} target="_blank" rel="noopener noreferrer"
-                className="block text-[11px] text-yellow-400 mb-1">
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[11px] text-yellow-400 mb-1"
+              >
                 → Tentar de novo
               </a>
-              <a href={busca} target="_blank" rel="noopener noreferrer"
-                className="block text-[11px] text-yellow-400">
+              <a
+                href={busca}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[11px] text-yellow-400"
+              >
                 → Buscar no Google
               </a>
             </div>
