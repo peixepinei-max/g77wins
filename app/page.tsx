@@ -1,69 +1,76 @@
 "use client";
 import Link from "next/link";
-import { destaques, slots, rapidos } from "@/lib/jogos";
+import { useState } from "react";
+import { jogos } from "@/lib/jogos";
 
-const cor = (c: string) =>
-  c === "crash" ? "from-blue-800 to-cyan-500"
-  : c === "mesa" ? "from-emerald-800 to-lime-500"
-  : "from-purple-800 to-fuchsia-500";
-
-const emoji = (c: string) =>
-  c === "crash" ? "🚀" : c === "mesa" ? "🃏" : "🎰";
-
-type Item = { slug: string; nome: string; categoria: string; img: string };
-
-function Secao({ titulo, itens }: { titulo: string; itens: Item[] }) {
-  return (
-    <section className="px-3 pt-5">
-      <div className="flex items-center justify-between mb-2">
-        <h2 className="text-sm font-bold">{titulo}</h2>
-        <Link href="/cassino" className="text-[11px] text-yellow-400">Ver todos</Link>
-      </div>
-      <div className="flex gap-2 overflow-x-auto no-scrollbar">
-        {itens.map((j) => (
-          <Link key={j.slug} href={"/jogo/" + j.slug} className="w-32 shrink-0 card overflow-hidden">
-            <div className={"relative h-44 overflow-hidden bg-gradient-to-br " + cor(j.categoria)}>
-              <span className="absolute inset-0 grid place-items-center text-2xl opacity-60">{emoji(j.categoria)}</span>
-              <img
-                src={j.img}
-                alt={j.nome}
-                loading="lazy"
-                className="relative w-full h-full object-cover"
-                onError={(e) => { e.currentTarget.style.opacity = "0"; }}
-              />
-            </div>
-            <div className="p-1.5">
-              <p className="text-[10px] font-semibold truncate">{j.nome}</p>
-              <p className="text-[8px] text-gray-400">RTP 96%</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
+const filtros = ["Todos", "Cassino", "Fortune Tiger", "Populares"];
 
 export default function Home() {
+  const [f, setF] = useState("Todos");
+
+  const lista = jogos.filter((j) => {
+    if (f === "Fortune Tiger") return j.slug === "fortune-tiger";
+    if (f === "Cassino") return j.categoria === "mesa" || j.categoria === "crash";
+    return true;
+  });
+
   return (
     <main className="pb-20">
-      <div className="px-3 pt-4 flex items-center justify-between">
+      <header className="sticky top-0 z-30 bg-ink-900/95 backdrop-blur border-b border-ink-700 px-3 h-14 flex items-center justify-between">
         <span className="text-lg font-black text-yellow-400">G77WINS</span>
         <div className="flex gap-2">
           <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg border border-ink-700">Entrar</Link>
-          <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg brand-grad text-black font-bold">Cadastrar</Link>
+          <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-bold">Registre-se</Link>
         </div>
-      </div>
+      </header>
 
-      <div className="px-3 pt-4">
+      <div className="px-3 pt-3">
         <div className="rounded-xl bg-ink-800 px-3 py-2 flex items-center gap-2">
           <span className="text-xs text-gray-400">Saldo</span>
           <span className="text-lg font-black">R$ 0,00</span>
         </div>
       </div>
 
-      <Secao titulo="Em destaque" itens={destaques} />
-      <Secao titulo="Slots" itens={slots} />
-      <Secao titulo="Jogos rápidos" itens={rapidos} />
+      <div className="flex gap-2 px-3 py-3 overflow-x-auto no-scrollbar">
+        {filtros.map((x) => (
+          <button
+            key={x}
+            onClick={() => setF(x)}
+            className={
+              "shrink-0 w-24 h-20 rounded-xl border flex flex-col items-center justify-center gap-1 text-[10px] " +
+              (f === x ? "border-cyan-400 bg-ink-700" : "border-ink-700 bg-ink-800")
+            }
+          >
+            <span className="text-lg">🎰</span>
+            <span className="truncate w-full text-center px-1">{x}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="px-3 pb-2">
+        <div className="rounded-lg bg-ink-800 border border-ink-700 px-3 py-2 text-xs font-bold">
+          🔥 Populares
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 px-3">
+        {lista.map((j) => (
+          <Link key={j.slug} href={"/jogo/" + j.slug} className="overflow-hidden rounded-lg">
+            <div className="relative aspect-square overflow-hidden bg-ink-800">
+              <img
+                src={j.img}
+                alt={j.nome}
+                loading="lazy"
+                className="w-full h-full object-cover"
+                onError={(e) => { e.currentTarget.style.opacity = "0"; }}
+              />
+            </div>
+            <div className="bg-cyan-500 text-black text-[10px] font-bold px-1.5 py-1 truncate">
+              {j.nome}
+            </div>
+          </Link>
+        ))}
+      </div>
     </main>
   );
 }
