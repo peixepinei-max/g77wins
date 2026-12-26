@@ -1,3 +1,4 @@
+
 "use client";
 import Link from "next/link";
 import { destaques, slots, rapidos } from "@/lib/jogos";
@@ -10,7 +11,9 @@ const cor = (c: string) =>
 const emoji = (c: string) =>
   c === "crash" ? "🚀" : c === "mesa" ? "🃏" : "🎰";
 
-function Secao({ titulo, itens }: { titulo: string; itens: { slug: string; nome: string; categoria: string; img: string }[] }) {
+type Item = { slug: string; nome: string; categoria: string; img: string };
+
+function Secao({ titulo, itens }: { titulo: string; itens: Item[] }) {
   return (
     <section className="px-3 pt-5">
       <div className="flex items-center justify-between mb-2">
@@ -21,16 +24,10 @@ function Secao({ titulo, itens }: { titulo: string; itens: { slug: string; nome:
         {itens.map(j => (
           <Link key={j.slug} href={`/jogo/${j.slug}`} className="w-32 shrink-0 card overflow-hidden">
             <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${cor(j.categoria)}`}>
-              <span className="absolute inset-0 grid place-items-center text-2xl opacity-60">
-                {emoji(j.categoria)}
-              </span>
-              <img
-                src={j.img}
-                alt={j.nome}
+              <span className="absolute inset-0 grid place-items-center text-2xl opacity-60">{emoji(j.categoria)}</span>
+              <img src={j.img} alt={j.nome} loading="lazy"
                 className="relative w-full h-full object-cover"
-                loading="lazy"
-                onError={e => { e.currentTarget.style.opacity = "0"; }}
-              />
+                onError={e => { e.currentTarget.style.opacity = "0"; }} />
             </div>
             <div className="p-1.5">
               <p className="text-[10px] font-semibold truncate">{j.nome}</p>
@@ -46,13 +43,11 @@ function Secao({ titulo, itens }: { titulo: string; itens: { slug: string; nome:
 export default function Home() {
   return (
     <main className="pb-20">
-      <div className="px-3 pt-4">
-        <div className="flex items-center justify-between">
-          <span className="text-lg font-black text-yellow-400">G77WINS</span>
-          <div className="flex gap-2">
-            <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg border border-ink-700">Entrar</Link>
-            <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg brand-grad text-black font-bold">Cadastrar</Link>
-          </div>
+      <div className="px-3 pt-4 flex items-center justify-between">
+        <span className="text-lg font-black text-yellow-400">G77WINS</span>
+        <div className="flex gap-2">
+          <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg border border-ink-700">Entrar</Link>
+          <Link href="/conta" className="text-xs px-3 py-1.5 rounded-lg brand-grad text-black font-bold">Cadastrar</Link>
         </div>
       </div>
 
