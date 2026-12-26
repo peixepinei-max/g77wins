@@ -37,7 +37,7 @@ export default function Jogo() {
 
     setTimeout(() => {
       clearInterval(timer.current);
-      const final = [sorteia(), sorteia(), sorteia()];
+      const final: string[] = [sorteia(), sorteia(), sorteia()];
       setRolos(final);
       setGirando(false);
 
