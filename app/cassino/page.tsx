@@ -43,16 +43,10 @@ export default function Cassino() {
         {lista.map(j => (
           <Link key={j.slug} href={`/jogo/${j.slug}`} className="card overflow-hidden">
             <div className={`relative aspect-[3/4] overflow-hidden bg-gradient-to-br ${cor(j.categoria)}`}>
-              <span className="absolute inset-0 grid place-items-center text-3xl opacity-60">
-                {emoji(j.categoria)}
-              </span>
-              <img
-                src={j.img}
-                alt={j.nome}
+              <span className="absolute inset-0 grid place-items-center text-3xl opacity-60">{emoji(j.categoria)}</span>
+              <img src={j.img} alt={j.nome} loading="lazy"
                 className="relative w-full h-full object-cover"
-                loading="lazy"
-                onError={e => { e.currentTarget.style.opacity = "0"; }}
-              />
+                onError={e => { e.currentTarget.style.opacity = "0"; }} />
             </div>
             <div className="p-1.5">
               <p className="text-[10px] font-semibold truncate">{j.nome}</p>
