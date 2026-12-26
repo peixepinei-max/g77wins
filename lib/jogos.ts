@@ -10,7 +10,9 @@ export type Jogo = {
 
 const BASE = "https://m.icgxzz3el.com";
 const pagina = (id: string) => BASE + "/" + id + "/index.html";
-const CDN = "/capas";
+
+const IMG = "https://m.icgxzz3el.com/assets/front/pub/games/1/";
+const capa = (slug: string) => IMG + slug + "/icon.png";
 
 const jogosBase: Omit<Jogo, "img">[] = [
   { slug: "fortune-ox", nome: "Fortune Ox", provider: "PG Soft", categoria: "destaque", rtp: 96.75, embed: pagina("98") },
@@ -31,7 +33,7 @@ const jogosBase: Omit<Jogo, "img">[] = [
   { slug: "blackjack-live", nome: "Blackjack Live", provider: "Evolution", categoria: "mesa", embed: BASE },
 ];
 
-export const jogos: Jogo[] = jogosBase.map((j) => ({ ...j, img: CDN + "/" + j.slug + ".png" }));
+export const jogos: Jogo[] = jogosBase.map((j) => ({ ...j, img: capa(j.slug) }));
 
 export const porSlug = (slug: string): Jogo | undefined =>
   jogos.find((j) => j.slug === slug);
