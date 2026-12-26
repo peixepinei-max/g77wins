@@ -1,3 +1,15 @@
+export type Jogo = {
+  slug: string;
+  nome: string;
+  provider: string;
+  categoria: "destaque" | "slots" | "crash" | "mesa";
+  rtp?: number;
+  embed?: string;
+  img: string;
+};
+
+const CDN = "/capas";
+
 const bruto = [
   { slug: "fortune-tiger", nome: "Fortune Tiger", provider: "PG Soft", categoria: "destaque", rtp: 96.81, embed: "https://www.pgsoft.com/pt/games/110/" },
   { slug: "fortune-ox", nome: "Fortune Ox", provider: "PG Soft", categoria: "destaque", rtp: 96.75, embed: "https://www.pgsoft.com/pt/games/111/" },
@@ -16,3 +28,11 @@ const bruto = [
   { slug: "lightning-roulette", nome: "Lightning Roulette", provider: "Evolution", categoria: "mesa", embed: "https://www.evolution.com/pt/games/" },
   { slug: "blackjack-live", nome: "Blackjack Live", provider: "Evolution", categoria: "mesa", embed: "https://www.evolution.com/pt/games/" },
 ] as const;
+
+export const jogos: Jogo[] = bruto.map(j => ({ ...j, img: `${CDN}/${j.slug}.png` }));
+
+export const porSlug = (slug: string) => jogos.find(j => j.slug === slug);
+
+export const destaques = jogos.filter(j => j.categoria === "destaque");
+export const slots = jogos.filter(j => j.categoria === "slots");
+export const rapidos = jogos.filter(j => j.categoria === "crash" || j.categoria === "mesa");
