@@ -18,7 +18,7 @@ export default function JogoPage() {
     );
   }
 
-  const url = jogo.embed ?? "https://m.icgxzz3el.com";
+  const url = jogo.embed && jogo.embed.length > 0 ? jogo.embed : "https://m.icgxzz3el.com";
   const busca = "https://www.google.com/search?q=" + encodeURIComponent(jogo.nome + " " + jogo.provider);
 
   return (
@@ -55,7 +55,7 @@ export default function JogoPage() {
           </a>
 
           <button
-            onClick={() => setFalhou(true)}
+            onClick={() => setFalhou((v) => !v)}
             className="mt-2 text-[11px] text-gray-400 underline"
           >
             Não abriu?
