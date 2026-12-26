@@ -1,29 +1,41 @@
-export type Jogo = {
-  slug: string; nome: string; provider: string; rtp: number;
-  volatilidade: "baixa" | "média" | "alta"; maxWin: string;
-  img: string; embed?: string; categoria: "destaque" | "slots" | "crash" | "mesa";
-};
+"use client";
+import { use } from "react";
+import Link from "next/link";
+import { porSlug } from "@/lib/jogos";
 
-const CDN = "https://cdn.jsdelivr.net/gh/malvinasbsb/imgs-jogos@main";
+export default function JogoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
+  const jogo = porSlug(slug);
 
-export const jogos: Jogo[] = [
-  { slug:"fortune-tiger", nome:"Fortune Tiger", provider:"PG Soft", rtp:96.81, volatilidade:"alta", maxWin:"2500x", img:`${CDN}/tiger.png`, embed:"https://m.pgsoft-games.com/126/index.html", categoria:"destaque" },
-  { slug:"fortune-ox", nome:"Fortune Ox", provider:"PG Soft", rtp:96.75, volatilidade:"alta", maxWin:"2500x", img:`${CDN}/ox.png`, embed:"https://m.pgsoft-games.com/98/index.html", categoria:"destaque" },
-  { slug:"fortune-mouse", nome:"Fortune Mouse", provider:"PG Soft", rtp:96.72, volatilidade:"alta", maxWin:"2500x", img:`${CDN}/mouse.png`, embed:"https://m.pgsoft-games.com/68/index.html", categoria:"destaque" },
-  { slug:"fortune-rabbit", nome:"Fortune Rabbit", provider:"PG Soft", rtp:96.60, volatilidade:"média", maxWin:"2500x", img:`${CDN}/rabbit.png`, embed:"https://m.pgsoft-games.com/1543462/index.html", categoria:"slots" },
-  { slug:"fortune-dragon", nome:"Fortune Dragon", provider:"PG Soft", rtp:96.53, volatilidade:"alta", maxWin:"2500x", img:`${CDN}/dragon.png`, embed:"https://m.pgsoft-games.com/1695365/index.html", categoria:"slots" },
-  { slug:"fortune-gods", nome:"Fortune Gods", provider:"PG Soft", rtp:96.44, volatilidade:"alta", maxWin:"5000x", img:`${CDN}/gods.png`, categoria:"slots" },
-  { slug:"gates-olympus", nome:"Gates of Olympus", provider:"Pragmatic", rtp:96.50, volatilidade:"alta", maxWin:"5000x", img:`${CDN}/olympus.png`, categoria:"slots" },
-  { slug:"sweet-bonanza", nome:"Sweet Bonanza", provider:"Pragmatic", rtp:96.48, volatilidade:"alta", maxWin:"21100x", img:`${CDN}/bonanza.png`, categoria:"slots" },
-  { slug:"sugar-rush", nome:"Sugar Rush", provider:"Pragmatic", rtp:96.50, volatilidade:"alta", maxWin:"25000x", img:`${CDN}/sugar.png`, categoria:"slots" },
-  { slug:"big-bass", nome:"Big Bass Bonanza", provider:"Pragmatic", rtp:96.71, volatilidade:"média", maxWin:"4500x", img:`${CDN}/bass.png`, categoria:"slots" },
-  { slug:"aviator", nome:"Aviator", provider:"Spribe", rtp:97.00, volatilidade:"média", maxWin:"1000x", img:`${CDN}/aviator.png`, categoria:"crash" },
-  { slug:"spaceman", nome:"Spaceman", provider:"Pragmatic", rtp:96.50, volatilidade:"média", maxWin:"5000x", img:`${CDN}/spaceman.png`, categoria:"crash" },
-  { slug:"mines", nome:"Mines", provider:"Spribe", rtp:97.00, volatilidade:"média", maxWin:"500x", img:`${CDN}/mines.png`, categoria:"crash" },
-  { slug:"crazy-time", nome:"Crazy Time", provider:"Evolution", rtp:96.08, volatilidade:"média", maxWin:"5000x", img:`${CDN}/crazy.png`, categoria:"mesa" },
-  { slug:"lightning-roulette", nome:"Lightning Roulette", provider:"Evolution", rtp:97.10, volatilidade:"média", maxWin:"500x", img:`${CDN}/roleta.png`, categoria:"mesa" },
-  { slug:"blackjack", nome:"Blackjack Live", provider:"Evolution", rtp:99.28, volatilidade:"baixa", maxWin:"2x", img:`${CDN}/blackjack.png`, categoria:"mesa" }
-];
+  if (!jogo) {
+    return (
+      <main className="min-h-screen bg-black text-white grid place-items-center">
+        <p>Jogo não encontrado.</p>
+      </main>
+    );
+  }
 
-export const porSlug = (s: string) => jogos.find(j => j.slug === s);
+  return (
+    <main className="fixed inset-0 flex flex-col bg-black text-gray-100">
+      <header className="bg-black/90 border-b border-yellow-600/40 px-3 h-12 flex items-center gap-3 shrink-0">
+        <Link href="/cassino" className="text-gray-300 text-xl px-1">←</Link>
+        <p className="text-sm font-bold truncate flex-1">{jogo.nome}</p>
+      </header>
 
+      {jogo.embed ? (
+        <iframe
+          src={jogo.embed}
+          title={jogo.nome}
+          allow="fullscreen; autoplay; clipboard-write; gyroscope"
+          className="flex-1 w-full border-0"
+        />
+      ) : (
+        <div className="flex-1 grid place-items-center text-center p-6">
+          <p className="text-gray-400 text-sm">
+            {jogo.nome} ainda não tem demo embed. Em breve.
+          </p>
+        </div>
+      )}
+    </main>
+  );
+}
