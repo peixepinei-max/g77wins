@@ -37,15 +37,15 @@ export default function Jogo() {
 
     setTimeout(() => {
       clearInterval(timer.current);
-      const final: string[] = [sorteia(), sorteia(), sorteia()];
+      const final = [sorteia(), sorteia(), sorteia()];
       setRolos(final);
       setGirando(false);
-
-      if (final[0] === final[1] && final[1] === final[2]) {
-        const ganho = aposta * (final[0] === "💎" ? 50 : 12);
+      
+if (String(final[0]) === String(final[1]) && String(final[1]) === String(final[2])) {
+      const ganho = aposta * (String(final[0]) === "💎" ? 50 : 12);
         setSaldo(s => s + ganho);
         setMsg(`🎉 Trinca! +R$ ${ganho.toFixed(2)}`);
-      } else if (final[0] === final[1] || final[1] === final[2]) {
+      } else if (String(final[0]) === String(final[1]) || String(final[1]) === String(final[2])) {
         const ganho = aposta * 2;
         setSaldo(s => s + ganho);
         setMsg(`Par! +R$ ${ganho.toFixed(2)}`);
